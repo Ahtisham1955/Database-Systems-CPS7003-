@@ -70,7 +70,7 @@ Explain each step before implementing it. Collect evidence throughout, and run r
 - [x] Git initialisation and first meaningful commit (59ae498).
 - [x] Private GitHub repository connection and first push verified.
 
-No application functionality has been implemented or tested yet.
+SQLite schema version 1 and create-only initialisation are implemented; 13 database tests passed. Web functionality and business-layer rules are not implemented yet.
 
 ## Database design
-See [database-design.md](database-design.md) for exact fields, constraints, business rules and normalisation, and [er-diagram.mmd](er-diagram.mmd) for editable Mermaid source. These decisions refine the initial proposals; the database is not implemented yet.
+See [database-design.md](database-design.md) for exact fields, constraints, business rules and normalisation, and [er-diagram.mmd](er-diagram.mmd) for editable Mermaid source. These decisions refine the initial proposals. The schema is implemented; see sqlite-implementation.md for scope and evidence/sqlite-constraint-results.md for actual verification results.

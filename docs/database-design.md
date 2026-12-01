@@ -1,6 +1,6 @@
 # Database design - Riverside Medical Centre
 
-Design specification: implementation and verification will be recorded in the subsequent SQLite implementation step. Based on the supplied CPS7003 brief and requirements.md. Use synthetic data only.
+Schema version 1 is implemented in app/schema.sql. Database constraints were verified with 13 automated tests; business rules and permissions below remain planned. Based on the supplied CPS7003 brief and requirements.md. Use synthetic data only.
 
 ## Field conventions
 All fields are required (NOT NULL) unless marked optional in the diagram. Every id is INTEGER PRIMARY KEY. Dates are ISO YYYY-MM-DD; timestamps are consistently formatted YYYY-MM-DD HH:MM:SS stored as TEXT. Adopt a single configurable clinic-local timezone before implementing scheduling. No multi-site/timezone functionality is claimed.

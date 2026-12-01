@@ -13,7 +13,32 @@ A clinic administration application using synthetic data only.
 - Git and private GitHub repository: genuine incremental development history.
 
 ## Current status
-Foundation only. Requirements and folders are prepared. There is no runnable application yet. Dependency selection, installation and startup instructions will follow in a later explained step.
+Seven SQLite tables and the create-only initialisation command are implemented.
+13 automated database tests passed. There is no web interface, login, seed dataset
+or business service layer yet. Python's standard-library sqlite3 and unittest keep
+this step dependency-free; SQLAlchemy, Flask, Tailwind and pytest integration will
+be introduced in their respective learning steps.
+
+## Create the local database
+From this project folder, with Python 3 installed:
+
+```powershell
+python scripts/init_db.py
+python -m unittest discover -s tests -v
+```
+
+The database is instance/riverside.sqlite3 and is excluded from Git. If that file
+already exists the initialiser exits with a clear message and leaves it untouched.
+It does not migrate existing schemas. For a separate disposable database use:
+
+```powershell
+python scripts/init_db.py --database instance/practice.sqlite3
+```
+
+Dates use ISO YYYY-MM-DD, and timestamps use YYYY-MM-DD HH:MM:SS.
+Full calendar/input validation, scheduling transactions and access control belong
+to later phases. See [implementation notes](docs/sqlite-implementation.md) and
+[actual constraint-test results](evidence/sqlite-constraint-results.md).
 
 ## Structure
 - app/templates/: HTML pages.
@@ -34,3 +59,6 @@ See docs/requirements.md for scope and assessment coverage.
 
 ## Submission
 Maximum 3,000-word report PDF, submitted separately from the software ZIP. The ZIP must contain relevant files and verified run instructions. Keep the repository private in line with the brief's sharing restriction.
+
+## Database design
+[Design and ER diagram](docs/database-design.md), with [editable Mermaid source](docs/er-diagram.mmd). Schema version 1 implemented; synthetic seeding and data access are upcoming steps. The foundation commit has been pushed to the private GitHub repository.
