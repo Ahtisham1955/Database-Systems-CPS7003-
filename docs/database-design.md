@@ -1,9 +1,9 @@
 # Database design - Riverside Medical Centre
 
-Schema version 1 is implemented in app/schema.sql. Database constraints were verified with 13 automated tests; business rules and permissions below remain planned. Based on the supplied CPS7003 brief and requirements.md. Use synthetic data only.
+Schema version 1 is implemented in app/schema.sql. Database constraints and appointment business rules are implemented; 38 automated tests pass. Login/session authentication and broader permissions integration remain planned. See appointment-booking.md. Based on the supplied CPS7003 brief and requirements.md. Use synthetic data only.
 
 ## Field conventions
-All fields are required (NOT NULL) unless marked optional in the diagram. Every id is INTEGER PRIMARY KEY. Dates are ISO YYYY-MM-DD; timestamps are consistently formatted YYYY-MM-DD HH:MM:SS stored as TEXT. Adopt a single configurable clinic-local timezone before implementing scheduling. No multi-site/timezone functionality is claimed.
+All fields are required (NOT NULL) unless marked optional in the diagram. Every id is INTEGER PRIMARY KEY. Dates are ISO YYYY-MM-DD; timestamps are consistently formatted YYYY-MM-DD HH:MM:SS stored as TEXT. Scheduling now consistently uses UTC (see appointment-booking.md). No multi-site/timezone conversion functionality is claimed.
 
 All is_active fields are INTEGER, default 1, CHECK(is_active IN (0,1)). Names, usernames, phone and outcome must be trimmed and non-empty. Application validation checks calendar validity, email format when supplied and birth dates not in the future. Phone is TEXT to retain leading zeros. Patient names/contact details are not unique: people can share them.
 

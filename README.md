@@ -14,8 +14,8 @@ A clinic administration application using synthetic data only.
 
 ## Current status
 Seven SQLite tables and the create-only initialisation command are implemented.
-26 automated schema, seed and repository tests passed. Synthetic data and a JOIN demo are available. There is no web interface or login
-or business service layer yet. Python's standard-library sqlite3 and unittest keep
+38 automated schema, seed, repository and booking tests passed. Synthetic data and a JOIN demo are available. There is no web interface or login
+yet; the booking business service is implemented. Python's standard-library sqlite3 and unittest keep
 this step dependency-free; SQLAlchemy, Flask, Tailwind and pytest integration will
 be introduced in their respective learning steps.
 
@@ -74,4 +74,7 @@ python scripts/show_appointments.py
 The loader inserts 18 fictional records and refuses conflicting edits. Repeating it against unchanged fixtures creates no duplicates. Demo accounts are inactive.
 
 ## Data access layer
-See [repository implementation](docs/data-access-layer.md) and [verification evidence](evidence/data-access-results.md). Run `python scripts/demo_crud.py` for patient, professional and service CRUD in a disposable database. Appointment writes and business rules are the next step.
+See [repository implementation](docs/data-access-layer.md) and [verification evidence](evidence/data-access-results.md). Run `python scripts/demo_crud.py` for patient, professional and service CRUD in a disposable database. Appointment lifecycle writes now use the booking business service.
+
+## Appointment booking rules
+See [booking implementation](docs/appointment-booking.md) and [test evidence](evidence/booking-test-results.md). Run `python scripts/demo_booking.py` for a disposable workflow demonstration. All appointment timestamps use UTC; active account roles are checked, but login/session authentication is still future work.

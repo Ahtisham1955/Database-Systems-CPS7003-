@@ -1,0 +1,7 @@
+BOOKED 104: 2026-12-10 10:00:00 to 2026-12-10 10:20:00 UTC
+OVERLAP REJECTED: Patient or professional already has an overlapping appointment
+CANCELLED 104: history retained
+REBOOKED 105: cancelled slot available
+RESCHEDULED 105: 2026-12-10 11:00:00 UTC
+COMPLETED 105: outcome records=1
+Disposable demo finished; local project seed data unchanged.
