@@ -14,7 +14,7 @@ A clinic administration application using synthetic data only.
 
 ## Current status
 Seven SQLite tables and the create-only initialisation command are implemented.
-18 automated database/seed tests passed. Synthetic data and a JOIN demo are available. There is no web interface or login
+26 automated schema, seed and repository tests passed. Synthetic data and a JOIN demo are available. There is no web interface or login
 or business service layer yet. Python's standard-library sqlite3 and unittest keep
 this step dependency-free; SQLAlchemy, Flask, Tailwind and pytest integration will
 be introduced in their respective learning steps.
@@ -61,7 +61,7 @@ See docs/requirements.md for scope and assessment coverage.
 Maximum 3,000-word report PDF, submitted separately from the software ZIP. The ZIP must contain relevant files and verified run instructions. Keep the repository private in line with the brief's sharing restriction.
 
 ## Database design
-[Design and ER diagram](docs/database-design.md), with [editable Mermaid source](docs/er-diagram.mmd). Schema version 1 and synthetic seeding implemented; application data access is an upcoming step. The foundation commit has been pushed to the private GitHub repository.
+[Design and ER diagram](docs/database-design.md), with [editable Mermaid source](docs/er-diagram.mmd). Schema version 1 and synthetic seeding implemented; core entity CRUD data access is implemented. The foundation commit has been pushed to the private GitHub repository.
 
 ## Synthetic data and JOIN demo
 See [sample data walkthrough](docs/sample-data.md). After creating the database, run:
@@ -72,3 +72,6 @@ python scripts/show_appointments.py
 ```
 
 The loader inserts 18 fictional records and refuses conflicting edits. Repeating it against unchanged fixtures creates no duplicates. Demo accounts are inactive.
+
+## Data access layer
+See [repository implementation](docs/data-access-layer.md) and [verification evidence](evidence/data-access-results.md). Run `python scripts/demo_crud.py` for patient, professional and service CRUD in a disposable database. Appointment writes and business rules are the next step.
