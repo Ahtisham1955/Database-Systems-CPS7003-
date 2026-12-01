@@ -1,0 +1,23 @@
+test_case_insensitive_unique_names (test_database.DatabaseTests.test_case_insensitive_unique_names) ... ok
+test_clinician_link_and_account_role (test_database.DatabaseTests.test_clinician_link_and_account_role) ... ok
+test_connection_does_not_create_missing_database (test_database.DatabaseTests.test_connection_does_not_create_missing_database) ... ok
+test_duration_and_active_constraints (test_database.DatabaseTests.test_duration_and_active_constraints) ... ok
+test_invalid_interval_and_status (test_database.DatabaseTests.test_invalid_interval_and_status) ... ok
+test_missing_patient_rejected (test_database.DatabaseTests.test_missing_patient_rejected) ... ok
+test_one_outcome_per_appointment (test_database.DatabaseTests.test_one_outcome_per_appointment) ... ok
+test_reinitialisation_preserves_existing_data (test_database.DatabaseTests.test_reinitialisation_preserves_existing_data) ... ok
+test_required_fields_and_pair_uniqueness (test_database.DatabaseTests.test_required_fields_and_pair_uniqueness) ... ok
+test_restrict_parent_delete_and_update (test_database.DatabaseTests.test_restrict_parent_delete_and_update) ... ok
+test_schema_and_connections (test_database.DatabaseTests.test_schema_and_connections) ... ok
+test_unoffered_service_rejected (test_database.DatabaseTests.test_unoffered_service_rejected) ... ok
+test_valid_linked_records_and_persistence (test_database.DatabaseTests.test_valid_linked_records_and_persistence) ... ok
+test_conflicting_id_rolls_back_earlier_inserts (test_seed.SeedTests.test_conflicting_id_rolls_back_earlier_inserts) ... ok
+test_modified_seed_row_is_not_overwritten (test_seed.SeedTests.test_modified_seed_row_is_not_overwritten) ... ok
+test_seed_is_idempotent_and_preserves_join_rows (test_seed.SeedTests.test_seed_is_idempotent_and_preserves_join_rows) ... ok
+test_unique_name_conflict_rolls_back (test_seed.SeedTests.test_unique_name_conflict_rolls_back) ... ok
+test_wrong_schema_refused_before_inserts (test_seed.SeedTests.test_wrong_schema_refused_before_inserts) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.373s
+
+OK

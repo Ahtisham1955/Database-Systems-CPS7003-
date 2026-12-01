@@ -7,8 +7,9 @@
    An existing file is never overwritten. Failed creation cleans up only the newly created file.
 4. PRAGMA user_version records schema version 1. Future schema changes will need a migration plan.
 
-The local database has seven empty tables. Synthetic records currently exist only
-inside temporary test databases and are removed when tests finish. There are no
+Schema initialisation creates seven empty tables. The subsequent seed step now adds
+18 synthetic records to the local database; see sample-data.md. Test fixtures remain
+isolated in temporary databases and are removed when tests finish. There are no
 working login accounts yet; test hash sentinels are not authentication credentials.
 
 ## What the database enforces now
@@ -28,7 +29,7 @@ working login accounts yet; test hash sentinels are not authentication credentia
 - Appointment overlap prevention and concurrency-safe booking transactions.
 - Allowed status transitions and atomic appointment completion with its outcome record.
 - Follow-up date compared against appointment date.
-- Synthetic seed dataset, SQLAlchemy integration and measured indexing/performance work.
+- SQLAlchemy integration and measured indexing/performance work. Synthetic seeding is now implemented separately.
 
 A passing database test does not imply these business-layer rules are implemented.
 Keep this SQL schema authoritative while introducing SQLAlchemy models; verify that

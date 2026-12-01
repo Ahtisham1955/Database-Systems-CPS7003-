@@ -1,0 +1,5 @@
+ID | Patient | Professional | Service | Starts at | Status | Outcome
+102 | Sana Example | Omar Example | Routine Observations | 2026-12-01 11:00:00 | completed | Demo visit completed
+101 | Ali Example | Sara Example | General Check-up | 2026-12-08 10:00:00 | booked | No outcome recorded
+103 | Bilal Example | Sara Example | General Check-up | 2026-12-09 12:00:00 | cancelled | No outcome recorded
+Rows: 3
