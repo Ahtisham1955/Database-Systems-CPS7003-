@@ -1,0 +1,69 @@
+erDiagram
+ patients ||--o{ appointments : books
+ professionals ||--o{ professional_services : offers
+ services ||--o{ professional_services : available_for
+ professional_services ||--o{ appointments : permits
+ professionals o|--o| users : linked_account
+ users ||--o{ appointments : creates
+ appointments ||--o| appointment_records : has
+ users ||--o{ appointment_records : writes
+ patients {
+  INTEGER id PK
+  TEXT first_name
+  TEXT last_name
+  TEXT date_of_birth
+  TEXT phone
+  TEXT email "optional"
+  TEXT registered_at
+  INTEGER is_active
+ }
+ professionals {
+  INTEGER id PK
+  TEXT first_name
+  TEXT last_name
+  TEXT role
+  TEXT specialism "optional"
+  INTEGER is_active
+ }
+ services {
+  INTEGER id PK
+  TEXT name UK
+  TEXT description "optional"
+  INTEGER duration_minutes
+  INTEGER is_active
+ }
+ professional_services {
+  INTEGER professional_id PK,FK
+  INTEGER service_id PK,FK
+  INTEGER is_active
+ }
+ users {
+  INTEGER id PK
+  TEXT username UK
+  TEXT password_hash
+  TEXT role
+  INTEGER professional_id FK,UK "optional"
+  INTEGER is_active
+ }
+ appointments {
+  INTEGER id PK
+  INTEGER patient_id FK
+  INTEGER professional_id FK "composite FK member"
+  INTEGER service_id FK "composite FK member"
+  TEXT starts_at
+  TEXT ends_at
+  TEXT status
+  INTEGER created_by_user_id FK
+  TEXT created_at
+  TEXT updated_at
+ }
+ appointment_records {
+  INTEGER id PK
+  INTEGER appointment_id FK,UK
+  TEXT outcome
+  TEXT administrative_notes "optional"
+  TEXT follow_up_date "optional"
+  INTEGER recorded_by_user_id FK
+  TEXT created_at
+  TEXT updated_at
+ }

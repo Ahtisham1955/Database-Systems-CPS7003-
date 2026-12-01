@@ -67,7 +67,10 @@ Explain each step before implementing it. Collect evidence throughout, and run r
 - [x] Requirements and proposed assumptions documented.
 - [x] HTML and Tailwind recorded as frontend choices.
 - [x] Initial project folders created.
-- [ ] Git initialisation and first meaningful commit - next learning step.
-- [ ] Private GitHub repository connection and first push.
+- [x] Git initialisation and first meaningful commit (59ae498).
+- [x] Private GitHub repository connection and first push verified.
 
 No application functionality has been implemented or tested yet.
+
+## Database design
+See [database-design.md](database-design.md) for exact fields, constraints, business rules and normalisation, and [er-diagram.mmd](er-diagram.mmd) for editable Mermaid source. These decisions refine the initial proposals; the database is not implemented yet.
