@@ -53,8 +53,8 @@ def seed_database(path=DEFAULT_DATABASE):
     with closing(connect_database(path)) as db:
         with db:
             db.execute("BEGIN IMMEDIATE")
-            if db.execute("PRAGMA user_version").fetchone()[0] != 1:
-                raise ValueError("Seed data requires schema version 1")
+            if db.execute("PRAGMA user_version").fetchone()[0] not in (1,2):
+                raise ValueError("Seed data requires schema version 1 or 2")
             for table, records in SEED_DATA.items():
                 for record in records:
                     keys = ("professional_id", "service_id") if table == "professional_services" else ("id",)

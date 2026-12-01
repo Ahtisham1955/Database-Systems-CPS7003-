@@ -6,7 +6,7 @@ python scripts/seed_db.py
 python scripts/show_appointments.py
 python -m unittest discover -s tests -v
 ```
-An existing schema-v1 database is required. Optional --database PATH is supported
+An existing schema-v1 or security-v2 database is required. Optional --database PATH is supported
 by both commands. No third-party packages are required at this stage.
 
 ## Fixtures
@@ -24,7 +24,7 @@ identifiers. Every appointment points to its correct offered service pairing.
 Sana's registration predates her completed visit; follow-up is after the visit.
 
 ## Repeat runs and conflicts
-The loader opens one BEGIN IMMEDIATE transaction, verifies schema version 1,
+The loader opens one BEGIN IMMEDIATE transaction, verifies supported schema version 1 or 2,
 and inserts records in parent-before-child order. Matching fixture rows are
 unchanged. If an ID matches different content or a unique name conflicts, it
 aborts and rolls back all inserts from that run. It never replaces user edits.

@@ -54,8 +54,8 @@ class SeedTests(unittest.TestCase):
 
     def test_wrong_schema_refused_before_inserts(self):
         with closing(connect_database(self.path)) as db:
-            db.execute('PRAGMA user_version=2')
-        with self.assertRaisesRegex(ValueError, 'version 1'):
+            db.execute('PRAGMA user_version=99')
+        with self.assertRaisesRegex(ValueError, 'version 1 or 2'):
             seed_database(self.path)
         with closing(connect_database(self.path)) as db:
             self.assertEqual(db.execute('SELECT COUNT(*) FROM patients').fetchone()[0], 0)

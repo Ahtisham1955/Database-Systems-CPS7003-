@@ -127,3 +127,10 @@ class AppointmentRepository:
         sql = (PROJECT_ROOT / "queries" / "appointment_summary.sql").read_text(encoding="utf-8")
         with database_session(self.database) as db:
             return [dict(row) for row in db.execute(sql)]
+
+    def list_for_user(self, user):
+        with database_session(self.database) as db:
+            where=' WHERE a.professional_id=?' if user['role']=='clinician' else ''
+            args=(user['professional_id'],) if where else ()
+            rows=db.execute('SELECT a.id,a.patient_id,a.professional_id,a.service_id,a.starts_at,a.ends_at,a.status FROM appointments a'+where+' ORDER BY a.starts_at,a.id',args).fetchall()
+            return [dict(row) for row in rows]

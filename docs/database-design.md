@@ -138,4 +138,17 @@ erDiagram
   TEXT created_at
   TEXT updated_at
  }
+ users ||--o{ auth_sessions : has
+ auth_sessions {
+  TEXT token_hash PK
+  INTEGER user_id FK
+  INTEGER expires_at
+ }
+ login_attempts {
+  TEXT attempt_key PK
+  INTEGER failures
+  INTEGER window_started
+ }
 ```
+
+Security schema version 2 adds auth_sessions and login_attempts. See login-security.md for fields, retention behaviour and exception to history deletion rules. Login attempts have no FK: unknown usernames must also be throttled.

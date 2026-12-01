@@ -13,18 +13,22 @@ A clinic administration application using synthetic data only.
 - Git and private GitHub repository: genuine incremental development history.
 
 ## Current status
-Seven SQLite tables and the create-only initialisation command are implemented.
-38 automated schema, seed, repository and booking tests passed. Synthetic data and a JOIN demo are available. There is no web interface or login
-yet; the booking business service is implemented. Python's standard-library sqlite3 and unittest keep
-this step dependency-free; SQLAlchemy, Flask, Tailwind and pytest integration will
-be introduced in their respective learning steps.
+Core CRUD, booking rules and login/security are implemented. The security upgrade
+adds two tables to the seven clinic tables (schema version 2). Login/logout HTML
+and protected booking endpoints are available; full Tailwind screens are next.
+See [login setup and security](docs/login-security.md) for virtual-environment,
+installation, migration and local account-creation commands.
+
+The dedicated data access layer uses Python sqlite3; tests use unittest. Flask and
+Werkzeug implement the web/security entry point. No ORM/test-framework replacement
+is needed to meet the brief's Python and/or SQLAlchemy requirement.
 
 ## Create the local database
 From this project folder, with Python 3 installed:
 
 ```powershell
 python scripts/init_db.py
-python -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
 The database is instance/riverside.sqlite3 and is excluded from Git. If that file
@@ -78,3 +82,6 @@ See [repository implementation](docs/data-access-layer.md) and [verification evi
 
 ## Appointment booking rules
 See [booking implementation](docs/appointment-booking.md) and [test evidence](evidence/booking-test-results.md). Run `python scripts/demo_booking.py` for a disposable workflow demonstration. All appointment timestamps use UTC; active account roles are checked, but login/session authentication is still future work.
+
+## Login/security setup
+Follow [security instructions](docs/login-security.md). Existing local database is migrated; create your own staff password with the interactive local CLI before signing in. No default credentials are provided.
