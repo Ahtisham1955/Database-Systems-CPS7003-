@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import secrets
 
+from werkzeug.exceptions import SecurityError
 from flask import Flask, abort, g, jsonify, redirect, render_template, request, session, url_for
 from app.database import DEFAULT_DATABASE, PROJECT_ROOT
 from app.repositories.records import DatabaseOperationError
@@ -101,11 +102,6 @@ def create_app(config=None):
         session.clear()
         return redirect(url_for('login'))
 
-    @app.get('/')
-    @require_login()
-    def home():
-        return render_template('home.html',user=g.user)
-
     @app.get('/api/me')
     @require_login()
     def me():
@@ -143,20 +139,42 @@ def create_app(config=None):
 
     @app.errorhandler(BookingPermissionError)
     def forbidden(error):
+        if not request.path.startswith('/api/'):
+            return render_template('error.html',code=403,message='You do not have permission for this action.'),403
         return jsonify(error='Forbidden'),403
 
     @app.errorhandler(BookingValidationError)
     @app.errorhandler(ValueError)
     def invalid(error):
+        if not request.path.startswith('/api/'):
+            return render_template('error.html',code=400,message=str(error)),400
         return jsonify(error=str(error)),400
 
     @app.errorhandler(RecordNotFound)
     def missing(error):
+        if not request.path.startswith('/api/'):
+            return render_template('error.html',code=404,message='Record not found.'),404
         return jsonify(error='Record not found'),404
 
     @app.errorhandler(DatabaseOperationError)
     def database_error(error):
         app.logger.warning('Database operation failed')
+        if not request.path.startswith('/api/'):
+            return render_template('error.html',code=503,message='The database is unavailable or the operation was rejected. Try again.'),503
         return jsonify(error='Database unavailable or operation rejected'),503
 
+    @app.errorhandler(400)
+    @app.errorhandler(403)
+    @app.errorhandler(404)
+    @app.errorhandler(409)
+    def http_error(error):
+        if isinstance(error,SecurityError):
+            return 'Bad request',400
+        messages={400:'Check your form details and try again.',403:'You do not have permission to view this page.',404:'The requested record or page was not found.',409:'This record cannot be changed in its current state.'}
+        if request.path.startswith('/api/'):
+            return jsonify(error=messages[error.code]),error.code
+        return render_template('error.html',code=error.code,message=messages[error.code]),error.code
+
+    from app.ui import register_ui
+    register_ui(app,require_login)
     return app

@@ -70,7 +70,7 @@ future work. Security tests demonstrate these controls, not a security certifica
 
 ## Current interface scope
 Minimal HTML login/logout pages and protected booking JSON endpoints are available.
-Full Tailwind screens and protected patient/staff/service management forms are next.
+HTML/Tailwind dashboard, record management and appointment forms are now implemented; see html-tailwind-screens.md.
 The repositories are internal APIs, not separately authenticated network endpoints.
 No SQLAlchemy/pytest migration is needed for these requirements: the current dedicated
 Python data access layer and unittest suite are retained.

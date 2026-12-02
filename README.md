@@ -14,8 +14,8 @@ A clinic administration application using synthetic data only.
 
 ## Current status
 Core CRUD, booking rules and login/security are implemented. The security upgrade
-adds two tables to the seven clinic tables (schema version 2). Login/logout HTML
-and protected booking endpoints are available; full Tailwind screens are next.
+adds two tables to the seven clinic tables (schema version 2). Responsive HTML/Tailwind screens and protected booking endpoints are available.
+59 automated tests pass; see docs/html-tailwind-screens.md for UI scope and verification.
 See [login setup and security](docs/login-security.md) for virtual-environment,
 installation, migration and local account-creation commands.
 
@@ -85,3 +85,6 @@ See [booking implementation](docs/appointment-booking.md) and [test evidence](ev
 
 ## Login/security setup
 Follow [security instructions](docs/login-security.md). Existing local database is migrated; create your own staff password with the interactive local CLI before signing in. No default credentials are provided.
+
+## HTML and Tailwind screens
+See [screen implementation](docs/html-tailwind-screens.md). Compiled local CSS is included; run `npm.cmd ci` and `npm.cmd run build:css` only when rebuilding styles.
