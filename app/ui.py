@@ -21,11 +21,8 @@ def register_ui(app,require_login):
     @app.get('/')
     @require_login()
     def home():
-        rows=screens().appointment_rows(g.user)
         now=utc_now().strftime('%Y-%m-%d %H:%M:%S')
-        upcoming=sorted((row for row in rows if row['status']=='booked' and row['starts_at']>=now),key=lambda row:row['starts_at'])
-        counts={status:sum(row['status']==status for row in rows) for status in ('booked','completed','cancelled')}
-        return render_template('home.html',rows=upcoming[:5],counts=counts,total=len(rows))
+        return render_template('home.html',**screens().dashboard(g.user,now))
 
     @app.get('/records/<entity>')
     @require_login()
@@ -88,11 +85,15 @@ def register_ui(app,require_login):
         if status not in ('','booked','completed','cancelled'):
             abort(400)
         search=request.args.get('q','').strip()[:100]
-        rows=screens().appointment_rows(g.user,status,search)
-        return render_template('appointments.html',rows=rows,status=status,search=search)
+        try:
+            page=min(100000,max(1,int(request.args.get('page','1'))))
+        except ValueError:
+            abort(400)
+        rows,total=screens().appointment_page(g.user,status,search,page)
+        return render_template('appointments.html',rows=rows,total=total,page=page,status=status,search=search)
 
     def selected_appointment(appointment_id):
-        row=next((row for row in screens().appointment_rows(g.user) if row['id']==appointment_id),None)
+        row=screens().appointment_for_user(g.user,appointment_id)
         if row is None:
             abort(404)
         return row

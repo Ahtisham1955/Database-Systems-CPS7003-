@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-02",
+  "environment": "Fresh source copy with no pre-existing database, secret, node_modules or .git; uses existing pinned Python virtual environment, not a new dependency download.",
+  "steps": [
+    {
+      "command": "python scripts/init_db.py",
+      "exit_code": 0,
+      "output": "Created schema version 1 with 7 empty tables: C:\\Users\\DELL\\AppData\\Local\\Temp\\tmpmrlnd2cw\\riverside-clean-check\\instance\\riverside.sqlite3\n"
+    },
+    {
+      "command": "python scripts/seed_db.py",
+      "exit_code": 0,
+      "output": "Synthetic seed: 18 inserted, 0 unchanged.\nDemo accounts are inactive and cannot be used to log in.\n"
+    },
+    {
+      "command": "python scripts/setup_security.py",
+      "exit_code": 0,
+      "output": "Security schema v2 applied.\n"
+    },
+    {
+      "command": "python scripts/optimise_db.py",
+      "exit_code": 0,
+      "output": "Installed 3 indexes; appointment planner statistics refreshed. Existing records preserved.\n"
+    },
+    {
+      "command": "python scripts/optimise_db.py",
+      "exit_code": 0,
+      "output": "Installed 0 indexes; appointment planner statistics refreshed. Existing records preserved.\n"
+    }
+  ],
+  "suite_exit_code": 0,
+  "local_source_fingerprints": {
+    "run.py": "b30d9b651136d0a9ecf867782b41903f440caad3e88a82bcfc45c378db1e013c",
+    "app\\database.py": "6bdf38bccf1f7c1fc796add3065c0e49f7e85ea03171fbebab2eca42a5c4eb82",
+    "app\\seed.py": "dc8c0fc40fc81a2e0ebbe59e877cd4de95c46491da46abb09e0b1dbe63bc5496",
+    "app\\ui.py": "78fc9240af103741d2ff9b13be34a6352b3b9427ae11360fee89cfb260151a09",
+    "app\\web.py": "66cbd059a506cb696bd73d43a0ac636d992a07c0bf82772a0e93cd13e772544d",
+    "app\\__init__.py": "95c2f8f60dd969ca49ac3aef680839e794766aa2b8e809b2aeb30bbb51c6a9e9",
+    "scripts\\benchmark_database.py": "9645a975f4ed1762e271609d4df972cf076fedcbdbe475d23bdde01be9cfbbd8",
+    "scripts\\create_user.py": "fce4a0eff33bb3e7ad6c0f8e76781b5e03303151711288cd085fdba2ee16111b",
+    "scripts\\demo_booking.py": "ca29bd906389769ce6e2e0a3dd87ad1195072475c6ee1a3a18e9c467994fba59",
+    "scripts\\demo_crud.py": "6bebfc37b065beb5434dd3648c9027aa10cfaf4b033e97827bac9357df376174",
+    "scripts\\demo_reports.py": "f1ba92b75de1f7b39ca187c5c01be06e1fc49801404f57374e1b895b663846ce",
+    "scripts\\init_db.py": "9a328068ec837287e38f360bcdfa2b04bc2923965c46b9f85d3efa419dbe71c0",
+    "scripts\\optimise_db.py": "ce015ec53e64dd1fce83118f69aca1e1d7dc069cee923e7e6c8a2adb181ee6e6",
+    "scripts\\seed_db.py": "5e94754f1c2230999cab9a8fcf2eb51a01b07551af73769a4804092626856d92",
+    "scripts\\setup_security.py": "48f1c958875cfbac9eba162351349231126b549c96d5902427dad7979aec5981",
+    "scripts\\show_appointments.py": "de39fcf3f8905034d5ccbf6e93a6323553172703307c93d9d0bce238fa83562e",
+    "tests\\test_booking.py": "aef0bfb0a638fced3ec9ee556ed176b98af4e7cf873a5d3d54c3cf314ee42552",
+    "tests\\test_database.py": "a594ea632919dc1ac853ebf071958f02ee1d4ccbe47dae4ffa783509fde88912",
+    "tests\\test_end_to_end.py": "ae3320c505af747e2beb105c5c9a4397a97fb537d8a1043e3dc01fc3ddd43ae8",
+    "tests\\test_performance.py": "97f8c2251dce21380db48e78f83a4bd0faf1eb4d3b23adeac452290edf7980ca",
+    "tests\\test_reports.py": "eaea5062ceb6ce96b0ee6827a1c03340edf2f696dad06d20d47c0a22a3c320b2",
+    "tests\\test_repositories.py": "07baf46d3f213f97a4c70119bdf5b248e299615fcb6b88fcfeebe70fb3a8ee60",
+    "tests\\test_security.py": "1e7ba3f7442fcbe7ea14f5883fda67386b738a5eb21cca377367373c5688826a",
+    "tests\\test_seed.py": "0f7ce6e2ae4cf3f6f5385655165f95e4afb15e2e24740bf79a9f9b4760299902",
+    "tests\\test_ui.py": "36703d2226d6751b0837e98595f0be63b102469ef10aeff02ca652fd6dffdc70",
+    "app\\repositories\\auth.py": "512464d0988b31941aabff3cbecb8df7f29349c77366458f9b754bec9208d285",
+    "app\\repositories\\booking.py": "2ebd034d80ee9b225b8a0d30dafabd76fb5864515caec710d8fa07c7e0bb8a70",
+    "app\\repositories\\maintenance.py": "c2ffc557f5b0249002e0651392c4f77ae48a549e3f44fb0fb50298ffd6173e07",
+    "app\\repositories\\records.py": "d856dbc966c5211a00098bcd4f6d8621ec34b2624e18b613e7c92b08cf6c4c44",
+    "app\\repositories\\reports.py": "29ebc7fd63c20fa3d1595354f80ec4e47c719f9310e2aec13cb14e358a160c3b",
+    "app\\repositories\\screens.py": "a05b1be96b7e557a8afea3dd36f5cb2000a5374ddd8ea85d25bf43133479d9e2",
+    "app\\repositories\\__init__.py": "ba65697681d4db242f43395e5e108230ca22346ee0ebf117d72a8bd8221119fd",
+    "app\\services\\auth.py": "2efa5f55590f0a571a4dd122cca952c808009610e30827f1fc6e526733f7611b",
+    "app\\services\\booking.py": "b3470add60339b4705281ec44261295b2c7dfa0876e9d18bc7b802b0e6e9f5ae",
+    "app\\services\\records.py": "f4d1d0926c15924da96ea1055bf503718d127ed8af68b1c51d42f80b08952863",
+    "app\\services\\reports.py": "a7a31d4fb88388964f29b816aade93687a31bdcc9ac9e425c536ab2afd06f383",
+    "app\\services\\__init__.py": "c7573ffb0cdb83d57b9f986d5468c3bb43e87644e151fe5199dd33c73ee34b70"
+  }
+}

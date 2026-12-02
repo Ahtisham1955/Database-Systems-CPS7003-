@@ -93,3 +93,8 @@ See [screen implementation](docs/html-tailwind-screens.md). Compiled local CSS i
 Active admins/receptionists can open Reports for date-filtered service activity, staff workload, cancellations, patient activity and follow-up review. See [definitions and evidence](docs/reporting.md). Run `python scripts/demo_reports.py` inside the project virtual environment for reproducible synthetic results.
 
 Verification: 69 tests passed after the reporting step; actual output and expected/actual report checks are in [reporting verification](evidence/reporting-verification.md). Remaining phases: measured performance/final testing, then report/submission packaging.
+
+## Performance and final verification
+Run `.\.venv\Scripts\python.exe scripts/optimise_db.py` once after database/security setup (repeat runs are safe). See [measured performance and final testing](docs/performance-and-testing.md) for actual timings, query plans, tradeoffs and verification scope. The HTML appointment list is paginated; dashboard reads are bounded.
+
+Final acceptance: **87 tests passed** from a clean source copy using the pinned Python environment. See [final verification](evidence/final-verification.md) and [raw timing evidence](evidence/performance-benchmark.json). Local index installation preserved all records. Phase 9 (report/submission package) remains.

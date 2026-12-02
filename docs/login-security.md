@@ -7,6 +7,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/init_db.py
 .\.venv\Scripts\python.exe scripts/seed_db.py
 .\.venv\Scripts\python.exe scripts/setup_security.py
+.\.venv\Scripts\python.exe scripts/optimise_db.py
 .\.venv\Scripts\python.exe scripts/create_user.py clinic_admin --role admin
 .\.venv\Scripts\python.exe run.py
 ```

@@ -82,3 +82,11 @@ See [database-design.md](database-design.md) for exact fields, constraints, busi
 - [x] Report filter validation, role checks and expected-versus-actual tests.
 
 See [reporting.md](reporting.md), queries/report_*.sql and evidence/reports-results.json. Submission checkboxes above refer to the final report/package, which are still outstanding.
+
+## Phase 8 performance and verification
+- [x] Measure candidate/final indexes on identical synthetic datasets.
+- [x] Save raw timings, EXPLAIN QUERY PLAN, result-equivalence and storage evidence.
+- [x] Implement justified indexes and bounded HTML reads.
+- [x] Exercise indexed booking, lock errors and three-role workflow in final regression.
+
+See performance-and-testing.md and evidence/clean-start-verification.json. Final report, references, evaluation narrative and submission ZIP remain for phase 9.

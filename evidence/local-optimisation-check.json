@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-02",
+  "before": {
+    "counts": {
+      "appointment_records": 1,
+      "appointments": 3,
+      "auth_sessions": 0,
+      "login_attempts": 0,
+      "patients": 3,
+      "professional_services": 3,
+      "professionals": 2,
+      "services": 2,
+      "users": 4
+    },
+    "data_sha256": "011b1ec0e394268e7bed295dc3fa1ab7c025a1a6749c613f56de6ebff8505845"
+  },
+  "after": {
+    "counts": {
+      "appointment_records": 1,
+      "appointments": 3,
+      "auth_sessions": 0,
+      "login_attempts": 0,
+      "patients": 3,
+      "professional_services": 3,
+      "professionals": 2,
+      "services": 2,
+      "users": 4
+    },
+    "data_sha256": "011b1ec0e394268e7bed295dc3fa1ab7c025a1a6749c613f56de6ebff8505845"
+  },
+  "records_unchanged": true,
+  "command_output": [
+    "Installed 3 indexes; appointment planner statistics refreshed. Existing records preserved.",
+    "Installed 0 indexes; appointment planner statistics refreshed. Existing records preserved."
+  ],
+  "indexes": [
+    "idx_appointments_start",
+    "idx_appointments_patient_professional",
+    "idx_appointments_professional_schedule"
+  ],
+  "integrity_check": "ok",
+  "foreign_key_violations": []
+}

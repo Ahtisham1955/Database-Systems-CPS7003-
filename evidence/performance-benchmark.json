@@ -1,0 +1,537 @@
+{
+  "method": {
+    "additional_synthetic_appointments": 40000,
+    "total_appointments": 40003,
+    "repeats": 25,
+    "warmups": 3,
+    "seed": 7013,
+    "python": "3.13.12",
+    "sqlite": "3.50.4",
+    "platform": "Windows",
+    "cache": "warm; process/OS filesystem cache not flushed",
+    "timing": "execute plus fetchall; perf_counter_ns; alternating shuffled before/after order",
+    "scope": "single-process SELECTs; no HTTP, network, cold-cache or concurrent-load claim"
+  },
+  "file_bytes": {
+    "before": 6873088,
+    "after": 9986048
+  },
+  "queries": {
+    "overlap_miss": {
+      "sql": "SELECT id FROM appointments WHERE status != 'cancelled' AND id != ?\nAND (patient_id=? OR professional_id=?) AND starts_at < ? AND ends_at > ? LIMIT 1",
+      "parameters": [
+        0,
+        1001,
+        101,
+        "2027-01-20 15:20:00",
+        "2027-01-20 15:00:00"
+      ],
+      "row_count": 0,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identical_results": true,
+      "milliseconds": {
+        "before": [
+          14.6552,
+          25.4824,
+          24.2437,
+          15.9405,
+          23.7301,
+          8.9646,
+          16.1359,
+          11.007,
+          4.7022,
+          7.1029,
+          4.8992,
+          7.6321,
+          6.6451,
+          4.7969,
+          6.4728,
+          5.0446,
+          5.8096,
+          8.3853,
+          5.4316,
+          9.0895,
+          5.4687,
+          13.2084,
+          10.1251,
+          5.8958,
+          8.7181
+        ],
+        "after": [
+          0.2333,
+          1.8351,
+          1.0436,
+          1.4239,
+          0.3733,
+          1.1849,
+          0.4311,
+          0.7802,
+          0.354,
+          0.3479,
+          0.3758,
+          0.3412,
+          0.7328,
+          0.35,
+          0.4438,
+          0.3483,
+          0.1776,
+          0.596,
+          0.3459,
+          0.4332,
+          0.2152,
+          1.0719,
+          0.8171,
+          0.35,
+          1.7691
+        ]
+      },
+      "median_ms": {
+        "before": 8.3853,
+        "after": 0.4311
+      },
+      "speedup": 19.45093945720251,
+      "query_plan": {
+        "before": [
+          [
+            3,
+            0,
+            216,
+            "SCAN appointments"
+          ]
+        ],
+        "after": [
+          [
+            5,
+            0,
+            0,
+            "MULTI-INDEX OR"
+          ],
+          [
+            6,
+            5,
+            0,
+            "INDEX 1"
+          ],
+          [
+            18,
+            6,
+            68,
+            "SEARCH appointments USING INDEX idx_appointments_patient_professional (patient_id=?)"
+          ],
+          [
+            23,
+            5,
+            0,
+            "INDEX 2"
+          ],
+          [
+            35,
+            23,
+            90,
+            "SEARCH appointments USING INDEX idx_appointments_professional_schedule (professional_id=? AND starts_at<?)"
+          ]
+        ]
+      }
+    },
+    "clinician_schedule": {
+      "sql": "SELECT id,patient_id,starts_at,status FROM appointments WHERE professional_id=? ORDER BY starts_at DESC,id DESC LIMIT 25",
+      "parameters": [
+        101
+      ],
+      "row_count": 25,
+      "result_sha256": "ac6a512f244521c3aa90a20ffef170095a4c7043427aa3282030c920b1038fd8",
+      "identical_results": true,
+      "milliseconds": {
+        "before": [
+          11.8142,
+          3.9423,
+          13.1718,
+          4.203,
+          15.3996,
+          9.4102,
+          3.5101,
+          4.3745,
+          12.5025,
+          7.2148,
+          9.6149,
+          12.1424,
+          15.6931,
+          6.6681,
+          22.2451,
+          9.1065,
+          23.9686,
+          20.7768,
+          20.6726,
+          22.6239,
+          4.5663,
+          4.7574,
+          5.2658,
+          6.676,
+          16.0434
+        ],
+        "after": [
+          0.0984,
+          0.1462,
+          0.0514,
+          0.1835,
+          0.5378,
+          0.1942,
+          0.1754,
+          0.1227,
+          0.4076,
+          0.1938,
+          0.8261,
+          0.1926,
+          0.276,
+          0.7169,
+          1.1984,
+          0.3103,
+          0.0905,
+          0.5948,
+          0.9566,
+          0.3217,
+          0.141,
+          0.426,
+          0.0774,
+          0.3432,
+          0.3804
+        ]
+      },
+      "median_ms": {
+        "before": 9.6149,
+        "after": 0.276
+      },
+      "speedup": 34.83659420289855,
+      "query_plan": {
+        "before": [
+          [
+            4,
+            0,
+            216,
+            "SCAN appointments"
+          ],
+          [
+            20,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "after": [
+          [
+            5,
+            0,
+            110,
+            "SEARCH appointments USING INDEX idx_appointments_professional_schedule (professional_id=?)"
+          ]
+        ]
+      }
+    },
+    "patient_scope_check": {
+      "sql": "SELECT p.id FROM patients p WHERE p.id=? AND EXISTS (SELECT 1 FROM appointments a WHERE a.patient_id=p.id AND a.professional_id=?)",
+      "parameters": [
+        1001,
+        102
+      ],
+      "row_count": 0,
+      "result_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "identical_results": true,
+      "milliseconds": {
+        "before": [
+          26.9369,
+          58.0234,
+          32.8964,
+          11.3006,
+          20.956,
+          10.1367,
+          10.6154,
+          26.5936,
+          22.1825,
+          19.1366,
+          39.3837,
+          26.9167,
+          31.77,
+          27.5652,
+          14.0548,
+          17.2057,
+          20.0101,
+          22.6733,
+          16.4934,
+          25.3442,
+          18.9819,
+          22.5226,
+          22.749,
+          24.7588,
+          19.0034
+        ],
+        "after": [
+          0.509,
+          1.0563,
+          0.5696,
+          0.6418,
+          1.1957,
+          0.2723,
+          1.1837,
+          0.2673,
+          1.1384,
+          0.2697,
+          0.8491,
+          1.0217,
+          1.1799,
+          0.8139,
+          0.2997,
+          0.3986,
+          0.2354,
+          0.6205,
+          0.6103,
+          1.0725,
+          0.4035,
+          0.6292,
+          0.3493,
+          0.4623,
+          0.5252
+        ]
+      },
+      "median_ms": {
+        "before": 22.5226,
+        "after": 0.6103
+      },
+      "speedup": 36.90414550221203,
+      "query_plan": {
+        "before": [
+          [
+            2,
+            0,
+            33,
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            6,
+            0,
+            0,
+            "CORRELATED SCALAR SUBQUERY 1"
+          ],
+          [
+            10,
+            6,
+            216,
+            "SCAN a"
+          ]
+        ],
+        "after": [
+          [
+            2,
+            0,
+            33,
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            6,
+            0,
+            0,
+            "CORRELATED SCALAR SUBQUERY 1"
+          ],
+          [
+            10,
+            6,
+            56,
+            "SEARCH a USING COVERING INDEX idx_appointments_patient_professional (patient_id=? AND professional_id=?)"
+          ]
+        ]
+      }
+    },
+    "date_range": {
+      "sql": "SELECT id FROM appointments WHERE starts_at>=? AND starts_at<? ORDER BY starts_at,id",
+      "parameters": [
+        "2026-06-10 00:00:00",
+        "2026-06-11 00:00:00"
+      ],
+      "row_count": 100,
+      "result_sha256": "432a51820fe7124463b3167b964bb04fe893ed952e06b53bad1bb501a898c1da",
+      "identical_results": true,
+      "milliseconds": {
+        "before": [
+          24.1323,
+          29.976,
+          26.7008,
+          28.093,
+          39.8069,
+          39.5517,
+          28.5933,
+          34.9916,
+          25.1759,
+          14.438,
+          16.8256,
+          19.675,
+          9.1436,
+          18.6325,
+          18.2108,
+          22.6479,
+          23.4305,
+          25.2766,
+          27.386,
+          24.4718,
+          23.0669,
+          21.671,
+          21.1087,
+          23.3996,
+          25.2561
+        ],
+        "after": [
+          0.518,
+          1.0179,
+          0.6752,
+          1.0797,
+          0.8078,
+          2.0278,
+          1.4583,
+          1.5289,
+          1.1297,
+          0.238,
+          0.2618,
+          0.4798,
+          0.257,
+          0.2109,
+          0.5328,
+          0.6831,
+          0.3526,
+          0.4684,
+          0.5656,
+          1.1619,
+          0.5849,
+          0.6501,
+          0.437,
+          0.5766,
+          0.8708
+        ]
+      },
+      "median_ms": {
+        "before": 24.1323,
+        "after": 0.5849
+      },
+      "speedup": 41.25884766626774,
+      "query_plan": {
+        "before": [
+          [
+            3,
+            0,
+            216,
+            "SCAN appointments"
+          ],
+          [
+            14,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "after": [
+          [
+            3,
+            0,
+            103,
+            "SEARCH appointments USING COVERING INDEX idx_appointments_start (starts_at>? AND starts_at<?)"
+          ]
+        ]
+      }
+    },
+    "whole_table_aggregate": {
+      "sql": "SELECT status,COUNT(*) FROM appointments GROUP BY status ORDER BY status",
+      "parameters": [],
+      "row_count": 3,
+      "result_sha256": "7719c4a36ed91ef36a443dadc0b510f222e1a4b9edbbb8300fd5ec7c7f4e5319",
+      "identical_results": true,
+      "milliseconds": {
+        "before": [
+          82.866,
+          64.5668,
+          53.132,
+          55.5925,
+          39.9597,
+          53.9322,
+          54.3021,
+          59.9717,
+          32.3696,
+          25.9811,
+          49.6961,
+          55.5828,
+          70.916,
+          93.6706,
+          61.7741,
+          30.8553,
+          37.5888,
+          50.4423,
+          43.9845,
+          50.8917,
+          67.527,
+          53.8894,
+          46.9014,
+          61.6659,
+          66.862
+        ],
+        "after": [
+          62.7433,
+          55.2185,
+          49.7483,
+          55.7929,
+          28.46,
+          61.7499,
+          46.2275,
+          61.3307,
+          55.833,
+          17.6738,
+          37.5016,
+          41.8545,
+          59.5747,
+          49.2158,
+          45.7737,
+          22.8118,
+          22.1067,
+          53.8069,
+          55.3279,
+          52.3349,
+          49.3645,
+          62.7154,
+          48.5227,
+          57.7661,
+          57.0613
+        ]
+      },
+      "median_ms": {
+        "before": 53.9322,
+        "after": 52.3349
+      },
+      "speedup": 1.0305207423726805,
+      "query_plan": {
+        "before": [
+          [
+            7,
+            0,
+            216,
+            "SCAN appointments"
+          ],
+          [
+            9,
+            0,
+            0,
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        ],
+        "after": [
+          [
+            7,
+            0,
+            168,
+            "SCAN appointments"
+          ],
+          [
+            9,
+            0,
+            0,
+            "USE TEMP B-TREE FOR GROUP BY"
+          ]
+        ]
+      }
+    }
+  }
+}
