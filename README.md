@@ -15,7 +15,7 @@ A clinic administration application using synthetic data only.
 ## Current status
 Core CRUD, booking rules and login/security are implemented. The security upgrade
 adds two tables to the seven clinic tables (schema version 2). Responsive HTML/Tailwind screens and protected booking endpoints are available.
-59 automated tests pass; see docs/html-tailwind-screens.md for UI scope and verification.
+The Reports screen now adds six administrative queries; see docs/reporting.md and captured test output for current verification.
 See [login setup and security](docs/login-security.md) for virtual-environment,
 installation, migration and local account-creation commands.
 
@@ -88,3 +88,8 @@ Follow [security instructions](docs/login-security.md). Existing local database 
 
 ## HTML and Tailwind screens
 See [screen implementation](docs/html-tailwind-screens.md). Compiled local CSS is included; run `npm.cmd ci` and `npm.cmd run build:css` only when rebuilding styles.
+
+## Administrative reports
+Active admins/receptionists can open Reports for date-filtered service activity, staff workload, cancellations, patient activity and follow-up review. See [definitions and evidence](docs/reporting.md). Run `python scripts/demo_reports.py` inside the project virtual environment for reproducible synthetic results.
+
+Verification: 69 tests passed after the reporting step; actual output and expected/actual report checks are in [reporting verification](evidence/reporting-verification.md). Remaining phases: measured performance/final testing, then report/submission packaging.

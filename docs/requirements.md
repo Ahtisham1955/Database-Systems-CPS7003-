@@ -70,7 +70,15 @@ Explain each step before implementing it. Collect evidence throughout, and run r
 - [x] Git initialisation and first meaningful commit (59ae498).
 - [x] Private GitHub repository connection and first push verified.
 
-SQLite schema version 1 and create-only initialisation are implemented; 13 database tests passed. Web functionality and business-layer rules are not implemented yet.
+Core schema, security migration, CRUD, booking business rules and HTML/Tailwind screens are implemented. Administrative reports now cover F07/F08; see reporting.md and actual query/test evidence. Performance evaluation and report/submission packaging remain.
 
 ## Database design
 See [database-design.md](database-design.md) for exact fields, constraints, business rules and normalisation, and [er-diagram.mmd](er-diagram.mmd) for editable Mermaid source. These decisions refine the initial proposals. The schema is implemented; see sqlite-implementation.md for scope and evidence/sqlite-constraint-results.md for actual verification results.
+
+## Phase 7 query coverage
+- [x] JOINs, filtering and sorting with actual execution evidence.
+- [x] COUNT/SUM/AVG/MIN/MAX, GROUP BY and meaningful HAVING.
+- [x] Advanced CTE/window and correlated queries behind the data access layer.
+- [x] Report filter validation, role checks and expected-versus-actual tests.
+
+See [reporting.md](reporting.md), queries/report_*.sql and evidence/reports-results.json. Submission checkboxes above refer to the final report/package, which are still outstanding.

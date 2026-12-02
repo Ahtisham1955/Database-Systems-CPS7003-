@@ -160,7 +160,20 @@ def register_ui(app,require_login):
         row=selected_appointment(appointment_id)
         return render_template('outcome.html',record=row,outcome=screens().outcome(appointment_id))
 
+    @app.get('/reports')
+    @require_login('admin','receptionist')
+    def reports():
+        from app.services.reports import ReportService
+        from app.repositories.reports import ReportPermissionError
+        filters={key:request.args.get(key,default) for key,default in [('start_date',''),('end_date',''),('min_count','0')]}
+        try:
+            report=ReportService(app.config['DATABASE']).run(g.user['id'],**filters)
+        except ReportPermissionError:
+            abort(403)
+        except ValueError as exception:
+            return render_template('reports.html',filters=filters,error=str(exception)),400
+        return render_template('reports.html',filters=report['filters'],report=report,error=None)
+
     @app.context_processor
     def shared_context():
         return {'user':g.get('user')}
-

@@ -1,0 +1,106 @@
+{
+  "filters": {
+    "start_date": "",
+    "end_date": "",
+    "min_count": 0
+  },
+  "as_of": "2026-12-02 09:00:00",
+  "tables": {
+    "overview": [
+      {
+        "appointments": 3,
+        "distinct_patients": 3,
+        "booked": 1,
+        "completed": 1,
+        "cancelled": 1,
+        "cancellation_percent": 33.33,
+        "avg_non_cancelled_minutes": 17.5
+      }
+    ],
+    "services": [
+      {
+        "service_id": 1,
+        "service": "General Check-up",
+        "appointments": 2,
+        "completed": 0,
+        "cancelled": 1,
+        "non_cancelled_minutes": 20.0,
+        "avg_minutes": 20.0,
+        "first_scheduled_at": "2026-12-08 10:00:00",
+        "last_scheduled_at": "2026-12-09 12:00:00"
+      },
+      {
+        "service_id": 2,
+        "service": "Routine Observations",
+        "appointments": 1,
+        "completed": 1,
+        "cancelled": 0,
+        "non_cancelled_minutes": 15.0,
+        "avg_minutes": 15.0,
+        "first_scheduled_at": "2026-12-01 11:00:00",
+        "last_scheduled_at": "2026-12-01 11:00:00"
+      }
+    ],
+    "staff": [
+      {
+        "workload_rank": 1,
+        "professional_id": 11,
+        "professional": "Omar Example",
+        "appointments": 1,
+        "non_cancelled": 1,
+        "non_cancelled_minutes": 15.0
+      },
+      {
+        "workload_rank": 1,
+        "professional_id": 10,
+        "professional": "Sara Example",
+        "appointments": 2,
+        "non_cancelled": 1,
+        "non_cancelled_minutes": 20.0
+      }
+    ],
+    "cancellations": [
+      {
+        "month": "2026-12",
+        "appointments": 3,
+        "cancelled": 1,
+        "cancellation_percent": 33.33
+      }
+    ],
+    "patients": [
+      {
+        "patient_id": 1,
+        "patient": "Ali Example",
+        "appointments": 1,
+        "completed": 0,
+        "last_completed_at": null,
+        "next_booked_at": "2026-12-08 10:00:00"
+      },
+      {
+        "patient_id": 3,
+        "patient": "Bilal Example",
+        "appointments": 1,
+        "completed": 0,
+        "last_completed_at": null,
+        "next_booked_at": null
+      },
+      {
+        "patient_id": 2,
+        "patient": "Sana Example",
+        "appointments": 1,
+        "completed": 1,
+        "last_completed_at": "2026-12-01 11:00:00",
+        "next_booked_at": null
+      }
+    ],
+    "followups": [
+      {
+        "appointment_id": 102,
+        "patient": "Sana Example",
+        "professional": "Omar Example",
+        "follow_up_date": "2026-12-15",
+        "follow_up_state": "Upcoming"
+      }
+    ]
+  }
+}
