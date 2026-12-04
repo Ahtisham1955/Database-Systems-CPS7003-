@@ -98,3 +98,8 @@ Verification: 69 tests passed after the reporting step; actual output and expect
 Run `.\.venv\Scripts\python.exe scripts/optimise_db.py` once after database/security setup (repeat runs are safe). See [measured performance and final testing](docs/performance-and-testing.md) for actual timings, query plans, tradeoffs and verification scope. The HTML appointment list is paginated; dashboard reads are bounded.
 
 Final acceptance: **87 tests passed** from a clean source copy using the pinned Python environment. See [final verification](evidence/final-verification.md) and [raw timing evidence](evidence/performance-benchmark.json). Local index installation preserved all records. Phase 9 (report/submission package) remains.
+
+## Role-specific dashboards
+Admin, reception and doctor now have separate root-page layouts, metrics and quick actions. Doctor queues and follow-ups are restricted by professional ID. See [dashboard behaviour](docs/role-dashboards.md) and [test output](evidence/dashboard-test-output.txt). Restart the Flask server after updating source.
+
+Latest dashboard-update verification: **93 tests passed**. The live local app has been restarted; sign in with your existing account to see the appropriate dashboard.

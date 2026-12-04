@@ -79,6 +79,8 @@ def create_app(config=None):
 
     @app.route('/login',methods=['GET','POST'])
     def login():
+        if request.method=='GET' and g.user:
+            return redirect(url_for('home'))
         error=None
         status=200
         if request.method=='POST':
