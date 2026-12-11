@@ -1,105 +1,85 @@
 # Riverside Medical Centre
 
-CPS7003 - Database Driven Application. Deadline: 11 December 2026.
+CPS7003 Database Systems, Assessment 2: Database Driven Application.
+A multi-tier clinic administration application built with Python, Flask and SQLite.
+It uses **synthetic data only**; no real patient information is stored.
 
-A clinic administration application using synthetic data only.
+## Technology
+- **SQLite** (Python standard-library `sqlite3`): relational storage, constraints, indexes.
+- **Python data access layer** (`app/repositories/`): parameterised SQL, transactions, error mapping.
+  SQLAlchemy is not used; the brief allows "Python and/or SQLAlchemy".
+- **Flask + Werkzeug**: web entry point, sessions, password hashing.
+- **HTML + Tailwind CSS**: presentation layer (compiled CSS is already included).
+- **unittest** (standard library): automated test suite in `tests/`.
+- **Git**: incremental development history.
 
-## Proposed technology
-- Python and Flask: application requests and behaviour.
-- SQLite: relational storage (required by the brief, along with Python).
-- SQLAlchemy: database models and access.
-- HTML and Tailwind CSS: interface structure and styling.
-- pytest: relevant automated checks as features are implemented.
-- Git and private GitHub repository: genuine incremental development history.
+## Architecture
+Presentation (`app/web.py`, `app/ui.py`, `app/templates/`)
+-> Business logic (`app/services/`: validation, booking rules, permissions)
+-> Data access (`app/repositories/`: all SQL)
+-> Database (`app/schema.sql`, `app/security-schema.sql`, SQLite file in `instance/`).
 
-## Current status
-Core CRUD, booking rules and login/security are implemented. The security upgrade
-adds two tables to the seven clinic tables (schema version 2). Responsive HTML/Tailwind screens and protected booking endpoints are available.
-The Reports screen now adds six administrative queries; see docs/reporting.md and captured test output for current verification.
-See [login setup and security](docs/login-security.md) for virtual-environment,
-installation, migration and local account-creation commands.
-
-The dedicated data access layer uses Python sqlite3; tests use unittest. Flask and
-Werkzeug implement the web/security entry point. No ORM/test-framework replacement
-is needed to meet the brief's Python and/or SQLAlchemy requirement.
-
-## Create the local database
-From this project folder, with Python 3 installed:
+## Quick start (Windows PowerShell, from this folder)
+Requires Python 3.11+ (developed on 3.13).
 
 ```powershell
-python scripts/init_db.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/init_db.py
+.\.venv\Scripts\python.exe scripts/seed_db.py
+.\.venv\Scripts\python.exe scripts/setup_security.py
+.\.venv\Scripts\python.exe scripts/optimise_db.py
+.\.venv\Scripts\python.exe scripts/create_user.py clinic_admin --role admin
+.\.venv\Scripts\python.exe run.py
+```
+Then open http://127.0.0.1:5000/login and sign in with the account you just created.
+`create_user.py` asks for a password (12-128 characters) at a hidden prompt; no default
+passwords exist. More accounts (receptionist, clinician) are described in
+[login and security](docs/login-security.md). On macOS/Linux use `.venv/bin/python`.
+
+`init_db.py` refuses to overwrite an existing database. To start again, delete
+`instance/riverside.sqlite3` first, or pass `--database instance/other.sqlite3`
+to every setup script.
+
+## Run the tests
+```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+Tests create their own temporary databases and do not touch `instance/`.
 
-The database is instance/riverside.sqlite3 and is excluded from Git. If that file
-already exists the initialiser exits with a clear message and leaves it untouched.
-It does not migrate existing schemas. For a separate disposable database use:
+## Command-line demonstrations
+| Script | Shows |
+| --- | --- |
+| `scripts/show_appointments.py` | Multi-table JOIN over appointments |
+| `scripts/demo_crud.py` | CRUD through the data access layer (disposable DB) |
+| `scripts/demo_booking.py` | Booking rules, overlaps, cancellation (disposable DB) |
+| `scripts/demo_reports.py` | Aggregate / GROUP BY / HAVING report queries |
+| `scripts/benchmark_database.py` | Index benchmark with query plans |
 
-```powershell
-python scripts/init_db.py --database instance/practice.sqlite3
-```
+Standalone SQL for the reports is in `queries/`.
 
-Dates use ISO YYYY-MM-DD, and timestamps use YYYY-MM-DD HH:MM:SS.
-Full calendar/input validation, scheduling transactions and access control belong
-to later phases. See [implementation notes](docs/sqlite-implementation.md) and
-[actual constraint-test results](evidence/sqlite-constraint-results.md).
+## Folder structure
+- `app/` - application code (templates, static CSS, services, repositories, schema SQL)
+- `scripts/` - setup, provisioning, demo and benchmark scripts
+- `tests/` - unittest suite
+- `queries/` - report SQL
+- `docs/` - requirements, design, ER diagram and development notes
+- `evidence/` - captured test output, query results and benchmark data
+- `instance/` - local runtime database and session secret (not committed)
 
-## Structure
-- app/templates/: HTML pages.
-- app/static/: CSS and other static assets.
-- app/services/: business rules and validation.
-- app/repositories/: database operations.
-- app/models/: SQLAlchemy database models.
-- docs/: requirements, design and development notes.
-- evidence/: actual screenshots, query results and test evidence.
-- instance/: local runtime database, excluded from Git.
+## Documentation
+- [Requirements and assumptions](docs/requirements.md)
+- [Database design and ER diagram](docs/database-design.md) ([Mermaid source](docs/er-diagram.mmd), rendered `docs/er-diagram.png`)
+- [SQLite implementation](docs/sqlite-implementation.md), [sample data](docs/sample-data.md)
+- [Data access layer](docs/data-access-layer.md), [appointment booking](docs/appointment-booking.md)
+- [Login and security](docs/login-security.md), [screens](docs/html-tailwind-screens.md), [role dashboards](docs/role-dashboards.md)
+- [Reporting](docs/reporting.md), [performance and testing](docs/performance-and-testing.md)
+- [Final verification](evidence/final-verification.md)
 
-Architecture: presentation -> business logic -> data access -> SQLite storage.
+## Rebuilding CSS (optional)
+Only needed if templates change: `npm ci` then `npm run build:css` (Node.js required).
 
-## Learning workflow
-Explain each step, implement it, verify it and explain the result. Make meaningful commits during development. Never fabricate screenshots, test results or commit history.
-
-See docs/requirements.md for scope and assessment coverage.
-
-## Submission
-Maximum 3,000-word report PDF, submitted separately from the software ZIP. The ZIP must contain relevant files and verified run instructions. Keep the repository private in line with the brief's sharing restriction.
-
-## Database design
-[Design and ER diagram](docs/database-design.md), with [editable Mermaid source](docs/er-diagram.mmd). Schema version 1 and synthetic seeding implemented; core entity CRUD data access is implemented. The foundation commit has been pushed to the private GitHub repository.
-
-## Synthetic data and JOIN demo
-See [sample data walkthrough](docs/sample-data.md). After creating the database, run:
-
-```powershell
-python scripts/seed_db.py
-python scripts/show_appointments.py
-```
-
-The loader inserts 18 fictional records and refuses conflicting edits. Repeating it against unchanged fixtures creates no duplicates. Demo accounts are inactive.
-
-## Data access layer
-See [repository implementation](docs/data-access-layer.md) and [verification evidence](evidence/data-access-results.md). Run `python scripts/demo_crud.py` for patient, professional and service CRUD in a disposable database. Appointment lifecycle writes now use the booking business service.
-
-## Appointment booking rules
-See [booking implementation](docs/appointment-booking.md) and [test evidence](evidence/booking-test-results.md). Run `python scripts/demo_booking.py` for a disposable workflow demonstration. All appointment timestamps use UTC; active account roles are checked, but login/session authentication is still future work.
-
-## Login/security setup
-Follow [security instructions](docs/login-security.md). Existing local database is migrated; create your own staff password with the interactive local CLI before signing in. No default credentials are provided.
-
-## HTML and Tailwind screens
-See [screen implementation](docs/html-tailwind-screens.md). Compiled local CSS is included; run `npm.cmd ci` and `npm.cmd run build:css` only when rebuilding styles.
-
-## Administrative reports
-Active admins/receptionists can open Reports for date-filtered service activity, staff workload, cancellations, patient activity and follow-up review. See [definitions and evidence](docs/reporting.md). Run `python scripts/demo_reports.py` inside the project virtual environment for reproducible synthetic results.
-
-Verification: 69 tests passed after the reporting step; actual output and expected/actual report checks are in [reporting verification](evidence/reporting-verification.md). Remaining phases: measured performance/final testing, then report/submission packaging.
-
-## Performance and final verification
-Run `.\.venv\Scripts\python.exe scripts/optimise_db.py` once after database/security setup (repeat runs are safe). See [measured performance and final testing](docs/performance-and-testing.md) for actual timings, query plans, tradeoffs and verification scope. The HTML appointment list is paginated; dashboard reads are bounded.
-
-Final acceptance: **87 tests passed** from a clean source copy using the pinned Python environment. See [final verification](evidence/final-verification.md) and [raw timing evidence](evidence/performance-benchmark.json). Local index installation preserved all records. Phase 9 (report/submission package) remains.
-
-## Role-specific dashboards
-Admin, reception and doctor now have separate root-page layouts, metrics and quick actions. Doctor queues and follow-ups are restricted by professional ID. See [dashboard behaviour](docs/role-dashboards.md) and [test output](evidence/dashboard-test-output.txt). Restart the Flask server after updating source.
-
-Latest dashboard-update verification: **93 tests passed**. The live local app has been restarted; sign in with your existing account to see the appropriate dashboard.
+## Notes
+- Dates use ISO `YYYY-MM-DD`; timestamps `YYYY-MM-DD HH:MM:SS` (UTC).
+- `run.py` is a local development server bound to 127.0.0.1 without debug mode.
+  Production use would need `APP_ENV=production`, a `SECRET_KEY`, HTTPS and a WSGI server.

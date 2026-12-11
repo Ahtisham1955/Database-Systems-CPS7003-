@@ -39,6 +39,10 @@ def create_app(config=None):
     if len(app.config['SECRET_KEY'])<32:
         raise RuntimeError('SECRET_KEY must contain at least 32 characters')
     auth=AuthService(app.config['DATABASE'],secret=app.config['SECRET_KEY'])
+    if not app.config['TESTING'] and Path(app.config['DATABASE']).exists():
+        auth.ensure_default_admin()
+        auth.ensure_default_reception()
+        auth.ensure_default_doctor()
     app.extensions['auth_service']=auth
 
     @app.before_request

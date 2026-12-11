@@ -57,3 +57,8 @@ class AuthRepository:
 
     def create_user(self,username,password_hash,role,professional_id):
         return self.db.execute('INSERT INTO users(username,password_hash,role,professional_id,is_active) VALUES (?,?,?,?,1)',(username,password_hash,role,professional_id)).lastrowid
+
+    def create_professional_with_active_services(self,first_name,last_name,role,specialism):
+        professional_id=self.db.execute('INSERT INTO professionals(first_name,last_name,role,specialism,is_active) VALUES (?,?,?,?,1)',(first_name,last_name,role,specialism)).lastrowid
+        self.db.execute('INSERT OR IGNORE INTO professional_services(professional_id,service_id,is_active) SELECT ?,id,1 FROM services WHERE is_active=1',(professional_id,))
+        return professional_id

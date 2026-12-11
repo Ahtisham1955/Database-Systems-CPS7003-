@@ -12,6 +12,12 @@ from app.repositories.records import database_session
 SESSION_SECONDS=1800
 WINDOW=900
 DUMMY_HASH=generate_password_hash(secrets.token_urlsafe(32),method='scrypt')
+DEFAULT_ADMIN_USERNAME='clinic_admin'
+DEFAULT_ADMIN_PASSWORD='RiversideAdmin2026!'
+DEFAULT_RECEPTION_USERNAME='clinic_reception'
+DEFAULT_RECEPTION_PASSWORD='RiversideReception2026!'
+DEFAULT_DOCTOR_USERNAME='clinic_doctor'
+DEFAULT_DOCTOR_PASSWORD='RiversideDoctor2026!'
 
 
 class AuthenticationError(ValueError):
@@ -55,6 +61,41 @@ class AuthService:
         hashed=generate_password_hash(password,method='scrypt')
         with database_session(self.database) as db:
             return AuthRepository(db).create_user(username,hashed,role,professional_id)
+
+    def _ensure_default_user(self,username,password,role,professional_id=None,create_profile=None):
+        """Create a static default account once if it does not already exist."""
+        username=username_value(username)
+        with database_session(self.database) as db:
+            db.execute('BEGIN IMMEDIATE')
+            repo=AuthRepository(db)
+            existing=repo.user_by_name(username)
+            if existing is not None:
+                return existing['id'],False
+            if professional_id is None and create_profile is not None:
+                professional_id=create_profile(repo)
+            hashed=generate_password_hash(password,method='scrypt')
+            user_id=repo.create_user(username,hashed,role,professional_id)
+            return user_id,True
+
+    def ensure_default_admin(self,username=DEFAULT_ADMIN_USERNAME,password=DEFAULT_ADMIN_PASSWORD):
+        """Create the static admin account once if it does not already exist."""
+        return self._ensure_default_user(username,password,'admin')
+
+    def ensure_default_reception(self,username=DEFAULT_RECEPTION_USERNAME,password=DEFAULT_RECEPTION_PASSWORD):
+        """Create the static receptionist account once if it does not already exist."""
+        return self._ensure_default_user(username,password,'receptionist')
+
+    def ensure_default_doctor(self,username=DEFAULT_DOCTOR_USERNAME,password=DEFAULT_DOCTOR_PASSWORD,professional_id=None):
+        """Create the static doctor account once if it does not already exist."""
+        if professional_id is not None and (type(professional_id) is not int or professional_id<=0):
+            raise ValueError('Professional ID must be positive')
+        return self._ensure_default_user(
+            username,
+            password,
+            'clinician',
+            professional_id,
+            create_profile=lambda repo: repo.create_professional_with_active_services('Clinic','Doctor','doctor','General Practice'),
+        )
 
     def _key(self,value):
         return hmac.new(self.secret,value.encode(),hashlib.sha256).hexdigest()

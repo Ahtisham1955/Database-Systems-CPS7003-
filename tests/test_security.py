@@ -10,7 +10,17 @@ from werkzeug.security import check_password_hash
 from app.database import initialize_database, connect_database
 from app.seed import seed_database
 from app.repositories.auth import migrate_security
-from app.services.auth import AuthService, AuthenticationError, LoginThrottled
+from app.services.auth import (
+    AuthService,
+    AuthenticationError,
+    LoginThrottled,
+    DEFAULT_ADMIN_USERNAME,
+    DEFAULT_ADMIN_PASSWORD,
+    DEFAULT_RECEPTION_USERNAME,
+    DEFAULT_RECEPTION_PASSWORD,
+    DEFAULT_DOCTOR_USERNAME,
+    DEFAULT_DOCTOR_PASSWORD,
+)
 from app.web import create_app
 
 PASSWORD='Synthetic-passphrase-2026!'
@@ -172,3 +182,54 @@ class SecurityTests(unittest.TestCase):
             prod=create_app({'SECRET_KEY':SECRET,'DATABASE':self.path,'TESTING':True})
             self.assertTrue(prod.config['SESSION_COOKIE_SECURE'])
             self.assertIn('Strict-Transport-Security',prod.test_client().get('/login').headers)
+
+    def test_static_default_admin_created_once_and_login_works(self):
+        admin_id,created=self.auth.ensure_default_admin()
+        self.assertTrue(created)
+        second_id,second_created=self.auth.ensure_default_admin()
+        self.assertFalse(second_created)
+        self.assertEqual(second_id,admin_id)
+        token,user=self.auth.login(DEFAULT_ADMIN_USERNAME,DEFAULT_ADMIN_PASSWORD,'test-ip')
+        self.assertEqual(user['id'],admin_id)
+        self.assertEqual(user['role'],'admin')
+        self.assertIsNotNone(self.auth.current_user(token))
+        non_test_app=create_app({'SECRET_KEY':SECRET,'DATABASE':self.path})
+        self.assertIsNotNone(non_test_app)
+        with closing(connect_database(self.path)) as db:
+            count=db.execute('SELECT COUNT(*) FROM users WHERE username=?',(DEFAULT_ADMIN_USERNAME,)).fetchone()[0]
+            self.assertEqual(count,1)
+
+    def test_static_default_reception_created_once_and_login_works(self):
+        reception_id,created=self.auth.ensure_default_reception()
+        self.assertTrue(created)
+        second_id,second_created=self.auth.ensure_default_reception()
+        self.assertFalse(second_created)
+        self.assertEqual(second_id,reception_id)
+        token,user=self.auth.login(DEFAULT_RECEPTION_USERNAME,DEFAULT_RECEPTION_PASSWORD,'test-ip')
+        self.assertEqual(user['id'],reception_id)
+        self.assertEqual(user['role'],'receptionist')
+        self.assertIsNotNone(self.auth.current_user(token))
+        non_test_app=create_app({'SECRET_KEY':SECRET,'DATABASE':self.path})
+        self.assertIsNotNone(non_test_app)
+        with closing(connect_database(self.path)) as db:
+            count=db.execute('SELECT COUNT(*) FROM users WHERE username=?',(DEFAULT_RECEPTION_USERNAME,)).fetchone()[0]
+            self.assertEqual(count,1)
+
+    def test_static_default_doctor_created_once_and_login_works(self):
+        doctor_id,created=self.auth.ensure_default_doctor()
+        self.assertTrue(created)
+        second_id,second_created=self.auth.ensure_default_doctor()
+        self.assertFalse(second_created)
+        self.assertEqual(second_id,doctor_id)
+        token,user=self.auth.login(DEFAULT_DOCTOR_USERNAME,DEFAULT_DOCTOR_PASSWORD,'test-ip')
+        self.assertEqual(user['id'],doctor_id)
+        self.assertEqual(user['role'],'clinician')
+        self.assertIsNotNone(user['professional_id'])
+        self.assertIsNotNone(self.auth.current_user(token))
+        non_test_app=create_app({'SECRET_KEY':SECRET,'DATABASE':self.path})
+        self.assertIsNotNone(non_test_app)
+        with closing(connect_database(self.path)) as db:
+            count=db.execute('SELECT COUNT(*) FROM users WHERE username=?',(DEFAULT_DOCTOR_USERNAME,)).fetchone()[0]
+            self.assertEqual(count,1)
+            prof_count=db.execute("SELECT COUNT(*) FROM professionals WHERE first_name='Clinic' AND last_name='Doctor'").fetchone()[0]
+            self.assertEqual(prof_count,1)
